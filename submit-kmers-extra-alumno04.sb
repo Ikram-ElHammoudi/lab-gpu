@@ -1,0 +1,21 @@
+#!/bin/bash
+
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno04/pruebas-lab-gpu
+#SBATCH --ntasks=1
+#SBATCH -o kmers-gpu_%j.out
+#SBATCH --mail-type=END
+#SBATCH --mail-user=ikram.elh2@um.es
+
+module load anaconda/2025.06
+
+echo "USO DE 300 SECUENCIAS Y 1000 BASES"
+ipython k-mers-gpu-alumno04.ipynb 300 1000
+
+echo "PRUEBA DE 3000 SECUENCIAS Y 1000 BASES"
+ipython k-mers-gpu-alumno04.ipynb 3000 1000
+
+echo "PRUEBA DE 300 SECUENCIAS Y 10000 BASES"
+ipython k-mers-gpu-alumno04.ipynb 300 10000
+
+module unload anaconda/2025.06
